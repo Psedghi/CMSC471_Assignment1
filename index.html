@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Fading American Dream – Income Mobility in the U.S.</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+
+    <!--HEADER-->
+    <header>
+      <h1>The Fading American Dream</h1>
+      <p class="subtitle">Trends in Absolute Income Mobility in the United States, Birth Cohorts 1940–1984</p>
+      <p class="byline">CMSC471 Assignment 1 | Group: Elizabeth Ipe and Parsa Sedghi</p>
+      <p class="byline">Data: Raj Chetty et al. (2017)</p>
+    </header>
+
+    <!--INTRO-->
+    <section class="intro-card">
+      <p>
+        In <strong>1940</strong>, about <strong>92%</strong> of American children grew up to earn more than their
+        parents which is considered the defining promise of upward mobility. By <strong>1984</strong>, that number had fallen to just
+        <strong>50%</strong>. These visualizations explores if the American Dream faded, and how a child's
+        starting point in the income distribution shapes their chances of climbing higher.
+      </p>
+    </section>
+
+    <!--DASHBOARD-->
+    <div class="dashboard">
+
+      <!-- CHART 1 -->
+      <h2>VISUAL ONE</h2>
+      <div class="chart-panel">
+        <div class="chart-header">
+          <h3>State Mobility Trends</h3>
+          <div class="controls">
+            <label for="stateSelect">Highlight state:</label>
+            <select id="stateSelect"></select>
+          </div>
+        </div>
+        <div id="chart1"></div>
+        <p class="chart-caption">
+          Each gray line = one U.S. state.
+        </p>
+        <p class="chart-caption">
+          Dashed black = national average (fs_fam measure).
+        </p>
+      </div>
+
+      <!-- BRUSH STRIP (between charts) -->
+      <h2>VISUAL TWO</h2>
+      <div id="brush-strip">
+        <div class="timeline-slider-container">
+          <div class="timeline-track"></div>
+          <div class="timeline-fill" id="timeline-fill"></div>
+          <input type="range" id="handle-left"  min="1940" max="1980" step="1" value="1940">
+          <input type="range" id="handle-right" min="1940" max="1980" step="1" value="1980">
+        </div>
+        <div class="timeline-labels">
+          <span>1940</span>
+          <span>1950</span>
+          <span>1960</span>
+          <span>1970</span>
+          <span>1980</span>
+        </div>
+        <p class="brush-range-display">
+          Showing cohorts: <span id="range-start">1940</span> – <span id="range-end">1980</span>
+        </p>
+      </div>
+
+      <!-- CHART 2 -->
+      <div class="chart-panel">
+        <div class="chart-header">
+          <h3>Mobility by Parent Income Level</h3>
+          <div class="controls">
+            <label for="measureSelect">Income measure:</label>
+            <select id="measureSelect"></select>
+          </div>
+        </div>
+        <div id="chart2"></div>
+        <p class="chart-caption">
+          Each line = one birth cohort (1940–1984).
+        </p>
+        <p class="chart-caption">
+          Color: <span class="swatch early">blue</span> = early cohorts,
+          <span class="swatch late">red</span> = recent.
+        </p>
+        <p class="chart-caption">
+          <strong>Drag the brush above</strong> to highlight cohorts.
+        </p>
+      </div>
+
+    </div>
+
+    <!--COLOR LEGEND-->
+    <div class="legend-bar">
+      <strong>Cohort color scale:</strong>
+      <span class="leg-label">1940 (earliest)</span>
+      <div id="legend-gradient"></div>
+      <span class="leg-label right">1984 (latest)</span>
+    </div>
+
+    <!--WRITE-UP-->
+    <section class="writeup">
+      <h2>Write-Up</h2>
+    
+      <h3>Background</h3>
+      <p>
+        The “American Dream” — the idea that children will achieve a higher standard of living than
+        their parents — is a central belief in U.S. society. In this project, we examine whether that
+        promise still holds by analyzing rates of <strong>absolute income mobility</strong>. Absolute
+        income mobility measures whether individuals earn more than their parents did at the same age,
+        after adjusting for inflation. In the datasets used here, incomes are compared when individuals
+        are <strong>30 years old</strong>.
+      </p>
+    
+      <p>
+        Our goal is to analyze how absolute income mobility has changed over time. Based on previous
+        research, we expect to observe that absolute income mobility has declined across birth cohorts,
+        meaning that fewer children today out-earn their parents compared to earlier generations.
+      </p>
+    
+      <h3>Design Rationale &amp; Implemented Interactions</h3>
+    
+      <h4>Visual 1 — State Mobility Trends</h4>
+      <p>
+        Visual 1 displays state mobility trends with <strong>birth cohort on the x-axis</strong> and
+        <strong>mobility rate on the y-axis</strong>. Each gray line represents the mobility rate for a
+        single U.S. state, allowing viewers to see variation across states. The chart also includes a
+        dashed black line representing the national average and a red dashed line marking the
+        <strong>50% reference level</strong>.
+      </p>
+    
+      <p>
+        Users can interact with the visualization through a <strong>dropdown menu</strong> that allows
+        them to highlight a specific state. When a state is selected, its line appears in blue while the
+        other state lines remain gray, making it easier to compare that state’s mobility trend to the
+        national pattern. Overall, the visualization reveals a clear downward trend in mobility rates as
+        birth cohorts become more recent.
+      </p>
+    
+      <h4>Visual 2 — Mobility by Parent Income Level</h4>
+      <p>
+        Visual 2 displays mobility rates by <strong>parent income percentile</strong>. The x-axis shows
+        parent income percentile (1–100) and the y-axis shows the mobility rate. Each line represents a
+        single birth cohort from <strong>1940 to 1984</strong>. Cohorts are colored using a gradient
+        scale ranging from <strong>blue (earliest cohorts)</strong> to
+        <strong>red (most recent cohorts)</strong>.
+      </p>
+    
+      <p>
+        The goal of this visualization is to illustrate how a child’s economic starting point affects
+        their chances of out-earning their parents. Several interactions help users explore this
+        relationship:
+      </p>
+    
+      <ul>
+        <li>
+          <strong>Range slider:</strong> Users can drag a timeline slider to select a subset of cohorts
+          (for example, 1955–1970). The selected cohort lines are highlighted while the remaining lines
+          fade, allowing easier comparison across time periods.
+        </li>
+        <li>
+          <strong>Dropdown filter:</strong> A dropdown menu allows users to switch between four
+          different income definitions, including family income and individual income measures.
+          Changing this option updates the curves accordingly.
+        </li>
+      </ul>
+    
+      <p>
+        Two clear patterns emerge from this visualization. First, children born to lower-income parents
+        tend to have higher mobility rates. Second, the red lines representing more recent cohorts sit
+        consistently below the blue lines across nearly every percentile. These patterns support our
+        expectation that <strong>absolute income mobility has declined over time</strong> for children
+        across nearly all income backgrounds, regardless of how income is measured.
+      </p>
+    
+      <h3>Dataset & References</h3>
+      <p>
+        To analyze these trends, we used two datasets from Raj Chetty, David Grusky, Maximilian Hell,
+        Nathaniel Hendren, Robert Manduca, and Jimmy Narang (2017),
+        <em>The Fading American Dream: Trends in Absolute Income Mobility since 1940</em>.
+      </p>
+    
+      <ul>
+        <li>
+          <strong>Absolute Income Mobility by Child Birth Cohort and State</strong> — This dataset
+          provides state-level absolute mobility rates for the 1940, 1950, 1960, 1970, and 1980 birth
+          cohorts across all 50 U.S. states and Washington, D.C.
+        </li>
+        <li>
+          <strong>Absolute Income Mobility by Child Birth Cohort, Parent Income Percentile, and
+          Gender</strong> — This dataset contains national-level mobility rates broken down by parent
+          income percentile (1–100) for annual birth cohorts from 1940 to 1984 under four income
+          definitions.
+          <p class="measure-note"><strong>Income measure definitions:</strong></p>
+          <p>Essentially, first dollar adjusts for households with zero or even negative earnings so that low income households do not skew the data. With first dollar, $0 is treated as $1.</p>
+          <ul class="measure-note">
+            <li><strong>Family Income:</strong> Combines the child's income with their spouse's income (if married).</li>
+            <li><strong>Individual Income:</strong> Looks strictly at the child's own earnings.</li>
+            <li><strong>Full Sample:</strong> Includes everyone in the birth cohort, even those who reported $0 in income at age 30 (e.g. stay-at-home parents or the unemployed).</li>
+            <li><strong>First Dollar Earned:</strong> Excludes anyone with $0 in income — focuses only on those participating in the labor force, helping show that the declining American Dream is driven by falling wages, not just changing employment rates.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Code References:</strong> The original structure of our D3.js visualization was referenced from the CMSC471
+           Labs 4 & 5 codebase as we completed them in class.
+        </li>
+      </ul>
+      
+      <h3>Development Process</h3>
+      <p>
+        The project was completed in several phases. During the first phase, the team focused on
+        brainstorming and identifying a suitable topic. Parsa explored the available datasets and
+        proposed several potential project ideas. After discussion, the team selected the topic of
+        studying absolute income mobility in the United States.
+      </p>
+    
+      <p>
+        In the second phase, the team created a project outline and examined how the datasets could be
+        used to analyze trends over time. Elizabeth analyzed the dataset structure and identified
+        variables that could be used for visualization.
+      </p>
+    
+      <p>
+        The team then worked together to design and implement the visualizations. Initial coding and
+        debugging took approximately two to three hours, which was the most time-consuming stage of the
+        project. Parsa created the final repository and helped finalize the implementation, while
+        Elizabeth documented the development process and drafted the write-up. Finally, both team
+        members collaborated on recording and editing the project demonstration video.
+      </p>
+    
+      <h3>AI Usage</h3>
+      <p>
+        AI tools were used to assist with both conceptual development and coding. Gemini was primarily
+        used to help interpret the datasets and brainstorm possible relationships between variables.
+        After reviewing the datasets and supporting materials, Gemini helped generate ideas for how the
+        data could be analyzed through interactive visualizations.
+      </p>
+    
+      <p>
+        Claude was used mainly during the implementation phase. While the initial visualizations were
+        based on the course lab materials (Labs 4–5), the team wanted to incorporate more advanced
+        interactions such as gradient color encodings for birth cohorts and the interactive timeline
+        slider. Claude was particularly helpful for troubleshooting D3.js syntax and debugging issues
+        related to highlighting effects and line transitions.
+      </p>
+
+      <p>Claude was also used for general CSS styling and layout decisions throughout the project such as centering elements, adjusting spacing, and formatting the page structure. We did all design choices ourselves but Claude helped us translate those decisions into working CSS quickly.
+      </p>
+    
+      <p>
+        Using both tools helped bridge the gap between the conceptual design of the visualizations and
+        the technical implementation in D3.js.
+      </p>
+    
+    </section>
+
+  </div>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
