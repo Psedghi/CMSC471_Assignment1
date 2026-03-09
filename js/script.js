@@ -366,8 +366,8 @@ function applyBrushToChart2() {
     }
     const [c0, c1] = brushRange;
     g2.selectAll('.cohort-line')
-        .classed('brushed', d => d.cohort >= c0 - 5 && d.cohort <= c1 + 5)
-        .classed('faded',   d => !(d.cohort >= c0 - 5 && d.cohort <= c1 + 5));
+        .classed('brushed', d => d.cohort >= c0 && d.cohort <= c1)
+        .classed('faded',   d => !(d.cohort >= c0 && d.cohort <= c1));
 }
 
 function buildLegend() {
